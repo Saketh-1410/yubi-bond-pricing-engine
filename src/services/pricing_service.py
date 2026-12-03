@@ -1,11 +1,7 @@
-"""
-Application-layer pricing service.
-
-Orchestrates validation, pricing, and response assembly.
-Separates HTTP concerns (in api/) from business logic.
-"""
+"""Application-layer pricing service with in-memory request counter."""
 from __future__ import annotations
 
+import time
 from datetime import date
 
 from src.domain.models import (
@@ -22,25 +18,49 @@ logger = get_logger(__name__)
 
 _pricer = BondPricer()
 
+# In-memory stats
+_stats: dict = {
+    "total_priced": 0,
+    "total_errors": 0,
+    "last_ytm": None,
+    "last_price": None,
+    "start_time": time.time(),
+    "recent": [],  # list of dicts: {isin, clean_price, ytm, timestamp, status}
+}
+
+
+def get_stats() -> dict:
+    return dict(_stats)
+
 
 def price_single(request: PriceRequest) -> PriceResult:
-    """Price a single bond and return the result."""
     logger.info("price_single_request", isin=request.bond.isin)
-    return _pricer.price(request)
+    result = _pricer.price(request)
+    _stats["total_priced"] += 1
+    _stats["last_ytm"] = result.yield_to_maturity
+    _stats["last_price"] = result.clean_price
+    entry = {
+        "isin": result.isin,
+        "clean_price": round(result.clean_price, 4),
+        "ytm": round(result.yield_to_maturity * 100, 4),
+        "timestamp": date.today().isoformat(),
+        "status": "success",
+    }
+    _stats["recent"] = ([entry] + _stats["recent"])[:20]
+    return result
 
 
 def price_multiple(request: BatchPriceRequest) -> BatchPriceResponse:
-    """Price a batch of bonds."""
     n = len(request.requests)
     logger.info("batch_request", n_bonds=n)
-
-    # Choose worker count based on batch size
     workers = min(8, max(1, n // 10 + 1))
-    return price_batch(request, max_workers=workers)
+    resp = price_batch(request, max_workers=workers)
+    _stats["total_priced"] += resp.total_priced
+    _stats["total_errors"] += resp.total_errors
+    return resp
 
 
 def health_check() -> dict:
-    """Liveness check: attempt to price a canonical bond."""
     from datetime import date as _date
     from src.domain.enums import DayCountConvention, CouponFrequency, BondType
     from src.domain.models import BondTermSheet, MarketData, YieldCurvePoint
