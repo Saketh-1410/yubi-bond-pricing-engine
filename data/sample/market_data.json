@@ -1,0 +1,17 @@
+{
+  "valuation_date": "2025-01-02",
+  "base_currency": "INR",
+  "yield_curve": [
+    {"tenor_years": 0.25, "yield_rate": 0.0620},
+    {"tenor_years": 0.5,  "yield_rate": 0.0635},
+    {"tenor_years": 1.0,  "yield_rate": 0.0650},
+    {"tenor_years": 2.0,  "yield_rate": 0.0665},
+    {"tenor_years": 3.0,  "yield_rate": 0.0675},
+    {"tenor_years": 5.0,  "yield_rate": 0.0695},
+    {"tenor_years": 7.0,  "yield_rate": 0.0710},
+    {"tenor_years": 10.0, "yield_rate": 0.0730},
+    {"tenor_years": 15.0, "yield_rate": 0.0750},
+    {"tenor_years": 20.0, "yield_rate": 0.0765},
+    {"tenor_years": 30.0, "yield_rate": 0.0780}
+  ]
+}
