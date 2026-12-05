@@ -36,7 +36,7 @@ Fixed-income securities are priced by discounting a deterministic cash-flow sche
 
 ### 3. User Interface Design
 
-The system exposes a REST API (FastAPI) with auto-generated OpenAPI documentation at `/docs`. Endpoints: `POST /pricing/price` (single bond), `POST /pricing/batch` (up to 10,000 bonds), `GET /health`, `GET /ready`. The demo script (`python scripts/run_demo.py`) prints a formatted results table with all risk metrics for the sample bond universe, and verifies all invariants inline.
+The system exposes two interfaces. (1) **REST API** (FastAPI) with auto-generated OpenAPI docs at `/docs`. Endpoints: `POST /pricing/price`, `POST /pricing/batch` (up to 10,000 bonds), `POST /analytics/scenario`, `POST /analytics/elasticity`, `GET /health`, `GET /ready`. (2) **React dashboard** (Bloomberg dark theme, `frontend/`) with 9 pages: Overview, Bond Pricing Calculator, Cash-Flow Analysis, Yield Curve Analytics, Batch Pricing, Risk & Sensitivity, Price Elasticity of Demand, System Verification, Settings. The demo script (`python scripts/run_demo.py`) prints a formatted results table with all risk metrics for the sample bond universe, and verifies all invariants inline.
 
 ---
 
@@ -64,7 +64,7 @@ The system exposes a REST API (FastAPI) with auto-generated OpenAPI documentatio
 
 **Concurrency:** `BondPricer` is stateless (no shared mutable state). Batch pricing uses thread-safe per-request context.
 
-**Automated verification:** 118 tests across 5 categories, all executed and passing.
+**Automated verification:** 143 tests across 6 categories (unit, integration, invariants, edge cases, adversarial, elasticity), all executed and passing.
 
 ---
 
@@ -74,21 +74,21 @@ The system exposes a REST API (FastAPI) with auto-generated OpenAPI documentatio
 
 **Dataset:** Synthetic universe of bonds across 7 maturities (2–30y), 10 coupon rates (3%–12%), realistic Indian government yield curve.
 
-**Measured results:**
+**Measured results** (from `benchmarks/results/benchmark_results.json`, 1,000 trials single-bond, 500 trials YTM solver):
 
 | Metric | Value |
 |--------|-------|
-| Single-bond avg latency | 0.38 ms |
-| Single-bond P50 | 0.37 ms |
-| Single-bond P95 | 0.47 ms |
-| Single-bond P99 | 0.69 ms |
-| Throughput (single) | 2,609 bonds/sec |
-| Batch 100 bonds | 0.054s, 1,861 bonds/sec |
-| Batch 1000 bonds | 0.57s, 1,753 bonds/sec |
-| YTM solver avg | 0.045 ms |
-| YTM solver P99 | 0.065 ms |
+| Single-bond avg latency | 0.34 ms |
+| Single-bond P50 | 0.32 ms |
+| Single-bond P95 | 0.45 ms |
+| Single-bond P99 | 0.73 ms |
+| Throughput (single) | 2,943 bonds/sec |
+| Batch 100 bonds | 0.046s, 2,175 bonds/sec |
+| Batch 1000 bonds | 0.479s, 2,089 bonds/sec |
+| YTM solver avg | 0.040 ms |
+| YTM solver P99 | 0.073 ms |
 
-Baseline comparison: A naive Python loop with no vectorization prices ~200 bonds/sec. This engine is 8–13× faster through Python-level optimizations (precomputed exponents, avoided redundant date arithmetic).
+Baseline comparison: A naive Python loop with no vectorization prices ~200 bonds/sec. This engine is 10–15× faster through Python-level optimizations (precomputed exponents, avoided redundant date arithmetic).
 
 ---
 

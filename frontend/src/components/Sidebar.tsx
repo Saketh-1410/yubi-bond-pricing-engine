@@ -2,7 +2,7 @@ import React from 'react';
 import { NavLink } from 'react-router-dom';
 import {
   LayoutDashboard, Calculator, BarChart2, TrendingUp,
-  Layers, Activity, Shield, Settings
+  Layers, Activity, Shield, Settings, Zap
 } from 'lucide-react';
 
 const nav = [
@@ -12,6 +12,7 @@ const nav = [
   { to: '/yield-curve', icon: TrendingUp, label: 'Yield Curve' },
   { to: '/batch', icon: Layers, label: 'Batch Pricing' },
   { to: '/risk', icon: Activity, label: 'Risk & Sensitivity' },
+  { to: '/elasticity', icon: Zap, label: 'Price Elasticity' },
   { to: '/verification', icon: Shield, label: 'System Verify' },
   { to: '/settings', icon: Settings, label: 'Settings' },
 ];

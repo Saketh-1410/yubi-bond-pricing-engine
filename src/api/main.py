@@ -12,6 +12,7 @@ from src.api.routes.health import router as health_router
 from src.api.routes.pricing import router as pricing_router
 from src.api.routes.market_data import router as market_data_router
 from src.api.routes.analytics import router as analytics_router
+from src.api.routes.elasticity import router as elasticity_router
 from src.api.routes.system_info import router as system_router
 from src.config.settings import get_settings
 from src.monitoring.logger import configure_logging
@@ -43,6 +44,7 @@ app.include_router(health_router)
 app.include_router(pricing_router)
 app.include_router(market_data_router)
 app.include_router(analytics_router)
+app.include_router(elasticity_router)
 app.include_router(system_router)
 
 

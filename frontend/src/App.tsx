@@ -7,6 +7,7 @@ import CashFlowAnalysis from './pages/CashFlowAnalysis';
 import YieldCurveAnalytics from './pages/YieldCurveAnalytics';
 import BatchPricing from './pages/BatchPricing';
 import RiskSensitivity from './pages/RiskSensitivity';
+import PriceElasticity from './pages/PriceElasticity';
 import SystemVerification from './pages/SystemVerification';
 import Settings from './pages/Settings';
 import { AppProvider, useApp } from './context/AppContext';
@@ -43,6 +44,7 @@ function AppInit() {
           <Route path="/yield-curve" element={<YieldCurveAnalytics />} />
           <Route path="/batch" element={<BatchPricing />} />
           <Route path="/risk" element={<RiskSensitivity />} />
+          <Route path="/elasticity" element={<PriceElasticity />} />
           <Route path="/verification" element={<SystemVerification />} />
           <Route path="/settings" element={<Settings />} />
         </Routes>

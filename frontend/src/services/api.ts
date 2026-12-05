@@ -3,6 +3,7 @@ import type {
   PriceRequest, PriceResult, BatchPriceRequest, BatchPriceResponse,
   ScenarioResponse, BondTermSheet, MarketData, YieldCurveData,
   AnalyticsSummary, SystemInfo, BenchmarkResult, TestResult,
+  ElasticityResponse,
 } from '../types';
 
 const client = axios.create({
@@ -79,6 +80,14 @@ export const runScenario = (
   yield_shocks: number[],
 ): Promise<ScenarioResponse> =>
   client.post('/analytics/scenario', { bond, market_data, yield_shocks }).then(r => r.data);
+
+export const computeElasticity = (
+  bond: BondTermSheet,
+  market_data: MarketData,
+  demand_beta = 1.5,
+  price_range_pct = 10.0,
+): Promise<ElasticityResponse> =>
+  client.post('/analytics/elasticity', { bond, market_data, demand_beta, price_range_pct }).then(r => r.data);
 
 // --- System ---
 export const getSystemInfo = (): Promise<SystemInfo> =>

@@ -137,6 +137,29 @@ export interface BenchmarkResult {
   latency_buckets: number[];
 }
 
+// Elasticity from /analytics/elasticity
+export interface ElasticityPoint {
+  clean_price: number;
+  ytm: number;
+  modelled_demand: number;
+  price_elasticity_of_demand: number;
+  yield_elasticity_of_price: number;
+}
+
+export interface ElasticityResponse {
+  isin: string;
+  base_ytm: number;
+  base_clean_price: number;
+  base_modified_duration: number;
+  base_convexity: number;
+  yield_elasticity_of_price: number;
+  demand_model: string;
+  demand_beta: number;
+  floor_rate: number;
+  assumptions: string[];
+  demand_curve: ElasticityPoint[];
+}
+
 // Test results from /system/test-results
 export interface TestResult {
   tests: Array<{ name: string; status: string; category: string }>;
