@@ -4,7 +4,7 @@
 
 **Institution & Roll Identifier:** VIT Vellore | [INSERT ROLL NUMBER]
 
-**GitHub Repository Link:** [INSERT REPOSITORY URL]
+**GitHub Repository Link:** https://github.com/Saketh-1410/yubi-bond-pricing-engine
 
 **Target Commit Hash:** 3a86a40535564b7f1e7f7f0a545211c4d3fd6b10
 
