@@ -9,7 +9,7 @@ import BatchPricing from './pages/BatchPricing';
 import RiskSensitivity from './pages/RiskSensitivity';
 import PriceElasticity from './pages/PriceElasticity';
 import SystemVerification from './pages/SystemVerification';
-import Settings from './pages/Settings';
+
 import { AppProvider, useApp } from './context/AppContext';
 import { checkHealth, getLatestCurve } from './services/api';
 
@@ -46,7 +46,7 @@ function AppInit() {
           <Route path="/risk" element={<RiskSensitivity />} />
           <Route path="/elasticity" element={<PriceElasticity />} />
           <Route path="/verification" element={<SystemVerification />} />
-          <Route path="/settings" element={<Settings />} />
+
         </Routes>
       </Layout>
     </BrowserRouter>

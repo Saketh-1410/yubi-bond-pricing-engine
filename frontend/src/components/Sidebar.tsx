@@ -2,7 +2,7 @@ import React from 'react';
 import { NavLink } from 'react-router-dom';
 import {
   LayoutDashboard, Calculator, BarChart2, TrendingUp,
-  Layers, Activity, Shield, Settings, Zap
+  Layers, Activity, Shield, Zap
 } from 'lucide-react';
 
 const nav = [
@@ -14,7 +14,6 @@ const nav = [
   { to: '/risk', icon: Activity, label: 'Risk & Sensitivity' },
   { to: '/elasticity', icon: Zap, label: 'Price Elasticity' },
   { to: '/verification', icon: Shield, label: 'System Verify' },
-  { to: '/settings', icon: Settings, label: 'Settings' },
 ];
 
 export default function Sidebar() {
